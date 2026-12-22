@@ -30,8 +30,6 @@ jobs:
           cd minuta-android || true
           gradle :app:assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: minuta-debug
-          path: "**/app-debug.apk"
-          if-no-files-found: error
+      - uses: actions/upload-artifact@
+￼
+ 
