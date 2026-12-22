@@ -18,7 +18,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK packages
+        run: |
+          yes | /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager --licenses || true
+          /usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -28,8 +31,11 @@ jobs:
         run: |
           cd unpacked
           cd minuta-android || true
+          printf 'sdk.dir=/usr/local/lib/android/sdk\n' > local.properties
           gradle :app:assembleDebug --no-daemon
 
-      - uses: actions/upload-artifact@
-￼
- 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: minuta-debug
+          path: "**/app-debug.apk"
+          if-no-files-found: error
