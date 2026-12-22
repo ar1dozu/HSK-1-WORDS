@@ -29,8 +29,8 @@ jobs:
 
       - name: Build debug APK
         run: |
-          cd unpacked
-          cd minuta-android || true
+          cd unpacked/minuta-android
+          python3 -c "from pathlib import Path; p=Path('app/src/main/java/app/minuta/hsk/HskData.kt'); t=p.read_text(); t=t.replace('import kotlin.math.floorMod\n',''); t=t.replace('floorMod(minute + offset(context), list.size.toLong())','(minute + offset(context)).mod(list.size.toLong())'); p.write_text(t)"
           printf 'sdk.dir=/usr/local/lib/android/sdk\n' > local.properties
           gradle :app:assembleDebug --no-daemon
 
